@@ -7,7 +7,14 @@ import warnings
 import fiftyone.zoo as foz
 
 warnings.filterwarnings("ignore")
-
+dataset = foz.load_zoo_dataset(
+    "open-images-v7",
+    split="train",
+    label_types=["detections"],
+    classes=["Key"],
+    max_samples=10,
+    shuffle=True
+)
 
 #add script to search through training and testing data, use cv2 to convert to np arrays, add to x_train and x_test
 x_train = np.array([])
@@ -15,7 +22,7 @@ x_test= np.array([])
 y_train = np.array([])
 y_test = np.array([])
 
-ytrain_definition={"Key": 1, "Mobile phone": 2, "Headphones": 3}
+ytrain_definition={"Key": 1, "Mobile phone": 2, "Headphones": 3}#remotes, 
 
 x_train, x_test = x_train/255.0, x_test/255.0
 
