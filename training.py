@@ -1,12 +1,14 @@
+#loads libraries
 import tensorflow as tf
 import numpy as np
 from tensorflow import keras
 from tensorflow.keras import layers
 from tensorflow.keras.models import Sequential
-import warnings
 import fiftyone.zoo as foz
-
+import warnings
 warnings.filterwarnings("ignore")
+
+#loads dataset
 dataset = foz.load_zoo_dataset(
     "open-images-v7",
     split="train",
@@ -15,6 +17,7 @@ dataset = foz.load_zoo_dataset(
     max_samples=10,
     shuffle=True
 )
+print("Dataset loaded")#for conformation
 
 #add script to search through training and testing data, use cv2 to convert to np arrays, add to x_train and x_test
 x_train = np.array([])
