@@ -6,6 +6,21 @@ from tensorflow.keras import layers
 from tensorflow.keras.models import Sequential
 import warnings
 warnings.filterwarnings("ignore")
+from pathlib import Path
+import os
+from PIL import Image
+from numpy import asarray, array, append
+dir = {0: "train", 1: "val", 2: "test"}
+x_text, x_val, x_train, y_test, y_val, y_train = array([])
+for i in range(3):
+    if dir[i]=="train":
+        p_train = Path(r"")
+            for file in p_train.iterdir():
+                img = Image.open(file)
+                arr = asarray(img)
+                append(x_train, arr)
+                
+                
 
 
 
