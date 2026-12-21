@@ -7,18 +7,42 @@ from tensorflow.keras.models import Sequential
 import warnings
 warnings.filterwarnings("ignore")
 from pathlib import Path
-import os
 from PIL import Image
 from numpy import asarray, array, append
 dir = {0: "train", 1: "val", 2: "test"}
-x_text, x_val, x_train, y_test, y_val, y_train = array([])
-for i in range(3):
+x_train = array([])
+x_val=array([])
+x_test=array([])
+y_train = array([])
+y_test = array([])
+y_val = array([])
+for i in range(3): #iterates through train/validation/test data split
     if dir[i]=="train":
-        p_train = Path(r"")
-            for file in p_train.iterdir():
-                img = Image.open(file)
-                arr = asarray(img)
-                append(x_train, arr)
+        p_train = Path(r"/home/mahithvemula/Documents/Coding Projects/PAPI2026/data/train/data")
+        for file in p_train.iterdir():
+            img = Image.open(file)
+            arr = asarray(img)
+            x_train = append(x_train, arr)#appends image array to x_variables
+            y_train = append(y_train, "Key")
+    elif dir[i]=="val":
+        p_train = Path(r"/home/mahithvemula/Documents/Coding Projects/PAPI2026/data/validation/data")
+        for file in p_train.iterdir():
+            img = Image.open(file)
+            arr = asarray(img)
+            x_val = append(x_val, arr)
+            y_val = append(y_val, "Key")#appends class to y_variables
+    elif dir[i]=="test":
+        p_train = Path(r"/home/mahithvemula/Documents/Coding Projects/PAPI2026/data/test/data")
+        for file in p_train.iterdir():
+            img = Image.open(file)
+            arr = asarray(img)
+            x_test = append(x_test, arr)
+            y_test = append(y_test, "Key")
+#for testing purposes
+print(x_val)
+print(x_train)
+print(y_test)
+print(y_train)
                 
                 
 
