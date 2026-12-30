@@ -1,48 +1,70 @@
-#loads libraries
+#imports libraries
 import tensorflow as tf
-import numpy as np
 from tensorflow import keras
 from tensorflow.keras import layers
 from tensorflow.keras.models import Sequential
-import warnings
 from pathlib import Path
 from PIL import Image
 from numpy import asarray, array, append
-warnings = warnings.filter("ignore")
-
+#sets up variables
 dir = {0: "train", 1: "val", 2: "test"}
-x_train = array([])
-x_val=array([])
-x_test=array([])
+x_train = []
+x_val=[]
+x_test=[]
 y_train = array([])
 y_test = array([])
 y_val = array([])
-
-for i in range(3): #iterates through train/validation/test data split
+#appends data for keys
+for i in range(3):
     if dir[i]=="train":
-        p_train = Path(r"/home/mahithvemula/Documents/Coding Projects/PAPI2026/data/train/data")
+        p_train = Path(r"/home/mahithvemula/Documents/Coding Projects/PAPI2026/data/Keys/train/data")
         for file in p_train.iterdir():
-            img = Image.open(file)
-            arr = asarray(img)
-            x_train = append(x_train, arr)#appends image array to x_variables
-            y_train = append(y_train, "Key")
+            with Image.open(file) as img:
+                arr = asarray(img.convert("RGB").resize((32, 32)))
+            x_train.append(arr)
+            y_train = append(y_train, 1)
     elif dir[i]=="val":
-        p_train = Path(r"/home/mahithvemula/Documents/Coding Projects/PAPI2026/data/validation/data")
+        p_train = Path(r"/home/mahithvemula/Documents/Coding Projects/PAPI2026/data/Keys/validation/data")
         for file in p_train.iterdir():
-            img = Image.open(file)
-            arr = asarray(img)
-            x_val = append(x_val, arr)
-            y_val = append(y_val, "Key")#appends class to y_variables
+            with Image.open(file) as img:
+                arr = asarray(img.convert("RGB").resize((32, 32)))
+            x_val.append(arr)
+            y_val = append(y_val, 1)
     elif dir[i]=="test":
-        p_train = Path(r"/home/mahithvemula/Documents/Coding Projects/PAPI2026/data/test/data")
+        p_train = Path(r"/home/mahithvemula/Documents/Coding Projects/PAPI2026/data/Keys/test/data")
         for file in p_train.iterdir():
-            img = Image.open(file)
-            arr = asarray(img)
-            x_test = append(x_test, arr)
-            y_test = append(y_test, "Key")
-
-
-#builds neural network
+            with Image.open(file) as img:
+                arr = asarray(img.convert("RGB").resize((32, 32)))
+            x_test.append(arr)
+            y_test = append(y_test, 1)
+#appends data for glasses
+for i in range(3):
+    if dir[i]=="train":
+        p_train = Path(r"/home/mahithvemula/Documents/Coding Projects/PAPI2026/data/Glasses/train/data")
+        for file in p_train.iterdir():
+            with Image.open(file) as img:
+                arr = asarray(img.convert("RGB").resize((32, 32)))
+            x_train.append(arr)
+            y_train = append(y_train, 0)
+    elif dir[i]=="val":
+        p_train = Path(r"/home/mahithvemula/Documents/Coding Projects/PAPI2026/data/Glasses/validation/data")
+        for file in p_train.iterdir():
+            with Image.open(file) as img:
+                arr = asarray(img.convert("RGB").resize((32, 32)))
+            x_val.append(arr)
+            y_val = append(y_val, 0)
+    elif dir[i]=="test":
+        p_train = Path(r"/home/mahithvemula/Documents/Coding Projects/PAPI2026/data/Glasses/test/data")
+        for file in p_train.iterdir():
+            with Image.open(file) as img:
+                arr = asarray(img.convert("RGB").resize((32, 32)))
+            x_test.append(arr)
+            y_test = append(y_test, 0)
+#normalises data
+x_train = array(x_train, dtype="float32") / 255.0
+x_val = array(x_val, dtype="float32") / 255.0
+x_test = array(x_test, dtype="float32") / 255.0
+#builds CNN
 model = Sequential([
     layers.Conv2D(32, (3, 3), activation="relu", input_shape = (32, 32, 3)),
     layers.MaxPooling2D((2, 2)),
@@ -51,10 +73,10 @@ model = Sequential([
     layers.Conv2D(64, (3, 3), activation="relu"),
     layers.Flatten(),
     layers.Dense(64, activation="relu"),
-    layers.Dense(1, activation="softmax")
+    layers.Dense(2, activation="softmax")
 ])
 model.compile(optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"])#compiles CNN
-
 history = model.fit(x_train, y_train, epochs=len(y_train), validation_data=(x_val, y_val))#fits it using training data
 #saves CNN image classifier
 model.save("image_classifier.keras")
+
