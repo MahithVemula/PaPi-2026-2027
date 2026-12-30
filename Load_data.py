@@ -6,7 +6,7 @@ try:
         "open-images-v7",
         split="train",
         label_types=["detections"],
-        classes=["Key"],
+        classes=["Glasses"],
         max_samples=70,
         shuffle=True
     )
@@ -17,7 +17,7 @@ try:
         "open-images-v7",
         split="validation",
         label_types=["detections"],
-        classes=["Key"],
+        classes=["Glasses"],
         max_samples=20,
         shuffle=True
     )  
@@ -28,7 +28,7 @@ try:
         "open-images-v7",
         split="test",
         label_types=["detections"],
-        classes=["Key"],
+        classes=["Glasses"],
         max_samples=10,
         shuffle=True
     )
