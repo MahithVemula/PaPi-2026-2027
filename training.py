@@ -80,3 +80,8 @@ history = model.fit(x_train, y_train, epochs=len(y_train), validation_data=(x_va
 #saves CNN image classifier
 model.save("image_classifier.keras")
 
+from tensorflow import keras
+model = keras.models.load_model("image_classifier.keras") #imports .keras file
+test_loss, test_acc = model.evaluate(x_test, y_test, verbose=2) #tests it using testing data
+print(f"Test accuracy: {test_acc * 100:.2f}%")
+
